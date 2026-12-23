@@ -7,7 +7,7 @@ on:
         description: 'Pilih Versi OS / Game Environment'
         required: true
         type: choice
-        default: 'windows-2022'
+        default: 'tiny11'
         options:
           - windows-latest
           - windows-winrust
@@ -25,6 +25,7 @@ on:
           - macos-15-intel
           - macos-latest
           - game-roblox-mac
+          - game-samp
           - game-cxw-26.3
           - minecraft-1.21.11
           - minecraft-1.21.10
@@ -56,18 +57,18 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'windows-2022') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'windows-2022') == 'windows-winrust' && 'windows-latest') || (startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-roblox') && 'macos-26') || (((github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'windows-2022', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'windows-2022') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'tiny11') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'tiny11') == 'windows-winrust' && 'windows-latest') || (startsWith(github.event.inputs.osChoice || 'tiny11', 'game-roblox') && 'macos-26') || (((github.event.inputs.osChoice || 'tiny11') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'tiny11') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'tiny11') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'tiny11', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'tiny11', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'tiny11') }}
     timeout-minutes: 360
 
     steps:
       - name: Menghubungkan ke ThyoCloud Service (Windows)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'windows') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'tiny11', 'windows') }}
         shell: pwsh
         env:
           USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'tiny11' }}
           TIMEOUT_MIN: '360'
         run: |
           if (-not [string]::IsNullOrWhiteSpace($env:PASS)) { Write-Host "::add-mask::$env:PASS" }
@@ -101,13 +102,13 @@ jobs:
           }
 
       - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11 / Games)
-        if: ${{ !startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-roblox') && (startsWith(github.event.inputs.osChoice || 'windows-2022', 'ubuntu') || (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'windows-2022', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-')) }}
+        if: ${{ !startsWith(github.event.inputs.osChoice || 'tiny11', 'game-roblox') && (startsWith(github.event.inputs.osChoice || 'tiny11', 'ubuntu') || (github.event.inputs.osChoice || 'tiny11') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'tiny11', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'tiny11', 'game-')) }}
         shell: bash
         env:
           USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'tiny11' }}
           TIMEOUT_MIN: '360'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
@@ -132,13 +133,13 @@ jobs:
           fi
 
       - name: Menghubungkan ke ThyoCloud Service (macOS VNC / Roblox macOS)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'macos') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-roblox') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'tiny11', 'macos') || startsWith(github.event.inputs.osChoice || 'tiny11', 'game-roblox') }}
         shell: bash
         env:
           USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'tiny11' }}
           TIMEOUT_MIN: '360'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
